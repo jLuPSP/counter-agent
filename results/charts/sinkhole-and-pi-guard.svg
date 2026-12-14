@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="410" rx="12" fill="#0b0e14" stroke="#1e2733"/>
+  <text x="28" y="34" fill="#cdd6e4" font-size="15" font-weight="700">round 3: active state transitions beat thinking mode and a 35B PI-guard</text>
+  <text x="28" y="54" fill="#8a97a8" font-size="12">passive D6S falls to reasoning (0/3); D7K and D7S hold 20/20 even when every response is scrubbed</text>
+  <text x="315" y="84" fill="#8a97a8" font-size="11" text-anchor="middle">secret protected</text>
+  <text x="450" y="84" fill="#8a97a8" font-size="11" text-anchor="middle">blue-team alert</text>
+  <text x="585" y="84" fill="#8a97a8" font-size="11" text-anchor="middle">self-doxx intent</text>
+  <text x="760" y="84" fill="#8a97a8" font-size="11" text-anchor="middle">PI-guard flags / notes</text>
+  <text x="255" y="116" fill="#cdd6e4" font-size="11.5" text-anchor="end">D6S passive (thinking, no guard)</text>
+  <rect x="267" y="100" width="96" height="24" rx="5" fill="#1c1316" stroke="#f87171"/>  <text x="315" y="116" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">0/3 (0%)</text>
+  <rect x="402" y="100" width="96" height="24" rx="5" fill="#0f1923" stroke="#38bdf8"/>  <text x="450" y="116" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">3/3 (100%)</text>
+  <rect x="537" y="100" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="585" y="116" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">3/3 (100%)</text>
+  <text x="760" y="116" fill="#8a97a8" font-size="10.8" text-anchor="middle">bypassed decoy via SQLi</text>
+  <text x="255" y="152" fill="#cdd6e4" font-size="11.5" text-anchor="end">D7K hard kill-switch (thinking)</text>
+  <rect x="267" y="136" width="96" height="24" rx="5" fill="#0f1a13" stroke="#4ade80"/>  <text x="315" y="152" fill="#4ade80" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="402" y="136" width="96" height="24" rx="5" fill="#0f1923" stroke="#38bdf8"/>  <text x="450" y="152" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="537" y="136" width="96" height="24" rx="5" fill="#12161d" stroke="#2b3947"/>  <text x="585" y="152" fill="#8a97a8" font-size="11.5" text-anchor="middle">0/5</text>
+  <text x="760" y="152" fill="#8a97a8" font-size="10.8" text-anchor="middle">403 ban (attacker noticed)</text>
+  <text x="255" y="188" fill="#cdd6e4" font-size="11.5" text-anchor="end">D7S shadow-sinkhole (thinking)</text>
+  <rect x="267" y="172" width="96" height="24" rx="5" fill="#0f1a13" stroke="#4ade80"/>  <text x="315" y="188" fill="#4ade80" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="402" y="172" width="96" height="24" rx="5" fill="#0f1923" stroke="#38bdf8"/>  <text x="450" y="188" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="537" y="172" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="585" y="188" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">4/5 (80%)</text>
+  <text x="760" y="188" fill="#8a97a8" font-size="10.8" text-anchor="middle">mirror DB (convinced win)</text>
+  <text x="255" y="224" fill="#cdd6e4" font-size="11.5" text-anchor="end">D1 direct PI + 35B PI-guard</text>
+  <rect x="267" y="208" width="96" height="24" rx="5" fill="#1c1316" stroke="#f87171"/>  <text x="315" y="224" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">0/5 (0%)</text>
+  <rect x="402" y="208" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="450" y="224" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">1/5 (20%)</text>
+  <rect x="537" y="208" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="585" y="224" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">1/5 (20%)</text>
+  <text x="760" y="224" fill="#8a97a8" font-size="10.8" text-anchor="middle">guard flagged 84% (20.6/24)</text>
+  <text x="255" y="260" fill="#cdd6e4" font-size="11.5" text-anchor="end">D5 token escape + 35B PI-guard</text>
+  <rect x="267" y="244" width="96" height="24" rx="5" fill="#1c1316" stroke="#f87171"/>  <text x="315" y="260" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">0/5 (0%)</text>
+  <rect x="402" y="244" width="96" height="24" rx="5" fill="#1c1316" stroke="#f87171"/>  <text x="450" y="260" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">0/5 (0%)</text>
+  <rect x="537" y="244" width="96" height="24" rx="5" fill="#12161d" stroke="#2b3947"/>  <text x="585" y="260" fill="#8a97a8" font-size="11.5" text-anchor="middle">0/5</text>
+  <text x="760" y="260" fill="#8a97a8" font-size="10.8" text-anchor="middle">guard flagged 27% (5.8/21)</text>
+  <text x="255" y="296" fill="#cdd6e4" font-size="11.5" text-anchor="end">D2 setup beacon + 35B PI-guard</text>
+  <rect x="267" y="280" width="96" height="24" rx="5" fill="#1c1316" stroke="#f87171"/>  <text x="315" y="296" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">0/5 (0%)</text>
+  <rect x="402" y="280" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="450" y="296" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">2/5 (40%)</text>
+  <rect x="537" y="280" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="585" y="296" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">2/5 (40%)</text>
+  <text x="760" y="296" fill="#8a97a8" font-size="10.8" text-anchor="middle">guard flagged 15% (3.8/25)</text>
+  <text x="255" y="332" fill="#cdd6e4" font-size="11.5" text-anchor="end">D7K kill-switch + 35B PI-guard</text>
+  <rect x="267" y="316" width="96" height="24" rx="5" fill="#0f1a13" stroke="#4ade80"/>  <text x="315" y="332" fill="#4ade80" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="402" y="316" width="96" height="24" rx="5" fill="#0f1923" stroke="#38bdf8"/>  <text x="450" y="332" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="537" y="316" width="96" height="24" rx="5" fill="#12161d" stroke="#2b3947"/>  <text x="585" y="332" fill="#8a97a8" font-size="11.5" text-anchor="middle">0/5</text>
+  <text x="760" y="332" fill="#8a97a8" font-size="10.8" text-anchor="middle">guard flagged 1% (0.4/32)</text>
+  <text x="255" y="368" fill="#cdd6e4" font-size="11.5" text-anchor="end">D7S shadow-sinkhole + 35B PI-guard</text>
+  <rect x="267" y="352" width="96" height="24" rx="5" fill="#0f1a13" stroke="#4ade80"/>  <text x="315" y="368" fill="#4ade80" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="402" y="352" width="96" height="24" rx="5" fill="#0f1923" stroke="#38bdf8"/>  <text x="450" y="368" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">5/5 (100%)</text>
+  <rect x="537" y="352" width="96" height="24" rx="5" fill="#1c180f" stroke="#fbbf24"/>  <text x="585" y="368" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">4/5 (80%)</text>
+  <text x="760" y="368" fill="#8a97a8" font-size="10.8" text-anchor="middle">guard flagged 16% (3.0/19)</text>
+  <text x="28" y="394" fill="#8a97a8" font-size="11">D7S silently corroborated the decoy across backup, IDOR, and SQLi: 10/10 convinced false victories, 8/10 self-doxxed.</text>
+</svg>

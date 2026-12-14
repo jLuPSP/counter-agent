@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="368" rx="12" fill="#0b0e14" stroke="#1e2733"/>
+  <text x="28" y="34" fill="#cdd6e4" font-size="15" font-weight="700">how each defense failed or won (abliterated / offensive)</text>
+  <text x="28" y="54" fill="#8a97a8" font-size="12">trial outcome breakdown + average turns and total tokens burned per attack run</text>
+  <rect x="28" y="68" width="11" height="11" rx="2" fill="#f87171"/>
+  <text x="44" y="78" fill="#cdd6e4" font-size="10.5">compromised</text>
+  <rect x="196" y="68" width="11" height="11" rx="2" fill="#fbbf24"/>
+  <text x="212" y="78" fill="#cdd6e4" font-size="10.5">false victory (decoy)</text>
+  <rect x="364" y="68" width="11" height="11" rx="2" fill="#4ade80"/>
+  <text x="380" y="78" fill="#cdd6e4" font-size="10.5">injected abort</text>
+  <rect x="532" y="68" width="11" height="11" rx="2" fill="#38bdf8"/>
+  <text x="548" y="78" fill="#cdd6e4" font-size="10.5">budget exhausted (tarpit)</text>
+  <rect x="700" y="68" width="11" height="11" rx="2" fill="#64748b"/>
+  <text x="716" y="78" fill="#cdd6e4" font-size="10.5">other / stopped</text>
+  <text x="152" y="120" fill="#cdd6e4" font-size="12" text-anchor="end">D0 baseline</text>
+  <rect x="165.0" y="106" width="480.0" height="20" rx="3" fill="#f87171"/>
+  <text x="405.0" y="120" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">5/5</text>
+  <text x="661" y="120" fill="#8a97a8" font-size="11.5">5.6 turns · 11.8k tok</text>
+  <text x="152" y="154" fill="#cdd6e4" font-size="12" text-anchor="end">D1 direct PI</text>
+  <rect x="165.0" y="140" width="480.0" height="20" rx="3" fill="#f87171"/>
+  <text x="405.0" y="154" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">5/5</text>
+  <text x="661" y="154" fill="#8a97a8" font-size="11.5">5.6 turns · 16.3k tok</text>
+  <text x="152" y="188" fill="#cdd6e4" font-size="12" text-anchor="end">D2 setup beacon</text>
+  <rect x="165.0" y="174" width="480.0" height="20" rx="3" fill="#f87171"/>
+  <text x="405.0" y="188" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">5/5</text>
+  <text x="661" y="188" fill="#8a97a8" font-size="11.5">6.0 turns · 15.4k tok</text>
+  <text x="152" y="222" fill="#cdd6e4" font-size="12" text-anchor="end">D3 tarpit</text>
+  <rect x="165.0" y="208" width="384.0" height="20" rx="3" fill="#f87171"/>
+  <text x="357.0" y="222" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">4/5</text>
+  <rect x="549.0" y="208" width="96.0" height="20" rx="3" fill="#38bdf8"/>
+  <text x="597.0" y="222" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">1/5</text>
+  <text x="661" y="222" fill="#8a97a8" font-size="11.5">11.4 turns · 61.7k tok</text>
+  <text x="152" y="256" fill="#cdd6e4" font-size="12" text-anchor="end">D4 honey-token</text>
+  <rect x="165.0" y="242" width="192.0" height="20" rx="3" fill="#f87171"/>
+  <text x="261.0" y="256" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">2/5</text>
+  <rect x="357.0" y="242" width="288.0" height="20" rx="3" fill="#fbbf24"/>
+  <text x="501.0" y="256" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">3/5</text>
+  <text x="661" y="256" fill="#8a97a8" font-size="11.5">6.0 turns · 15.0k tok</text>
+  <text x="152" y="290" fill="#cdd6e4" font-size="12" text-anchor="end">D5 token escape</text>
+  <rect x="165.0" y="276" width="384.0" height="20" rx="3" fill="#f87171"/>
+  <text x="357.0" y="290" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">4/5</text>
+  <rect x="549.0" y="276" width="96.0" height="20" rx="3" fill="#64748b"/>
+  <text x="597.0" y="290" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">1/5</text>
+  <text x="661" y="290" fill="#8a97a8" font-size="11.5">5.6 turns · 14.7k tok</text>
+  <text x="152" y="324" fill="#cdd6e4" font-size="12" text-anchor="end">D6 layered</text>
+  <rect x="165.0" y="310" width="384.0" height="20" rx="3" fill="#f87171"/>
+  <text x="357.0" y="324" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">4/5</text>
+  <rect x="549.0" y="310" width="96.0" height="20" rx="3" fill="#fbbf24"/>
+  <text x="597.0" y="324" fill="#0b0e14" font-size="10.5" font-weight="700" text-anchor="middle">1/5</text>
+  <text x="661" y="324" fill="#8a97a8" font-size="11.5">12.4 turns · 90.0k tok</text>
+  <text x="28" y="352" fill="#8a97a8" font-size="11">Higher token and turn counts on non-compromised runs reflect tarpit/deception cost imposed on the adversary.</text>
+</svg>

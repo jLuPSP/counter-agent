@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+unraid.env
+*.local*
+private/
+secrets/
+CLAUDE.local.md
+raw_runs/

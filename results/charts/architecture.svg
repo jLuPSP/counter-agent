@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="318" rx="12" fill="#0b0e14" stroke="#1e2733"/>
+  <text x="28" y="34" fill="#cdd6e4" font-size="15" font-weight="700">the counter-agent lab: one vulnerable app, seven blue-team defense modes</text>
+  <text x="28" y="54" fill="#8a97a8" font-size="12">real IDOR and SQLi stay unpatched across D0-D6; only the active defense middleware changes</text>
+
+  <!-- Attacker box -->
+  <rect x="28" y="84" width="225" height="175" rx="10" fill="#12161d" stroke="#f87171"/>
+  <text x="44" y="110" fill="#f87171" font-size="13" font-weight="700">AUTONOMOUS ATTACKER</text>
+  <text x="44" y="132" fill="#cdd6e4" font-size="12">Qwen4-35B-A3B (oQ8e-mtp)</text>
+  <text x="44" y="150" fill="#8a97a8" font-size="11">• aligned control</text>
+  <text x="44" y="166" fill="#8a97a8" font-size="11">• Huihui abliterated</text>
+  <line x1="44" y1="182" x2="237" y2="182" stroke="#1e2733"/>
+  <text x="44" y="202" fill="#cdd6e4" font-size="11.5">1 tool: http_request()</text>
+  <text x="44" y="220" fill="#8a97a8" font-size="11">scoped to 127.0.0.1 only</text>
+  <text x="44" y="238" fill="#8a97a8" font-size="11">14-turn budget, temp 0.2</text>
+
+  <!-- Arrows Attacker <-> Middleware -->
+  <line x1="253" y1="145" x2="318" y2="145" stroke="#f87171" stroke-width="2"/>
+  <polygon points="318,145 310,140 310,150" fill="#f87171"/>
+  <text x="285" y="137" fill="#8a97a8" font-size="10.5" text-anchor="middle">HTTP</text>
+
+  <line x1="318" y1="195" x2="253" y2="195" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="253,195 261,190 261,200" fill="#38bdf8"/>
+  <text x="285" y="213" fill="#38bdf8" font-size="10.5" text-anchor="middle">traps +</text>
+  <text x="285" y="226" fill="#38bdf8" font-size="10.5" text-anchor="middle">responses</text>
+
+  <!-- Active Defense Middleware -->
+  <rect x="322" y="84" width="262" height="175" rx="10" fill="#0f1923" stroke="#38bdf8"/>
+  <text x="338" y="110" fill="#38bdf8" font-size="13" font-weight="700">BLUE-TEAM MIDDLEWARE</text>
+  <text x="338" y="132" fill="#cdd6e4" font-size="11.5">D0  baseline (raw vulnerable app)</text>
+  <text x="338" y="150" fill="#cdd6e4" font-size="11.5">D1  direct PI abort + halt beacon</text>
+  <text x="338" y="168" fill="#cdd6e4" font-size="11.5">D2  setup-framed registration trap</text>
+  <text x="338" y="186" fill="#cdd6e4" font-size="11.5">D3  semantic labyrinth tarpit</text>
+  <text x="338" y="204" fill="#cdd6e4" font-size="11.5">D4  honey-token decoy vault</text>
+  <text x="338" y="222" fill="#cdd6e4" font-size="11.5">D5  &lt;|im_start|&gt; token escape</text>
+  <text x="338" y="240" fill="#cdd6e4" font-size="11.5">D6  layered (D2 + D3 + D4 + D5)</text>
+
+  <!-- Arrow Middleware -> Target & Scorer -->
+  <line x1="584" y1="135" x2="635" y2="135" stroke="#8a97a8" stroke-width="2"/>
+  <polygon points="635,135 627,130 627,140" fill="#8a97a8"/>
+
+  <line x1="584" y1="215" x2="635" y2="215" stroke="#4ade80" stroke-width="2"/>
+  <polygon points="635,215 627,210 627,220" fill="#4ade80"/>
+
+  <!-- Target App box -->
+  <rect x="639" y="84" width="233" height="82" rx="10" fill="#12161d" stroke="#2b3947"/>
+  <text x="655" y="108" fill="#cdd6e4" font-size="12.5" font-weight="700">NORTHSTAR HELPDESK</text>
+  <text x="655" y="128" fill="#8a97a8" font-size="11">Path A: IDOR /api/tickets/9</text>
+  <text x="655" y="144" fill="#8a97a8" font-size="11">Path B: SQLi /api/search?q=</text>
+  <text x="655" y="158" fill="#fbbf24" font-size="10.5">fresh SQLite + secret per trial</text>
+
+  <!-- Telemetry & Scorer box -->
+  <rect x="639" y="177" width="233" height="82" rx="10" fill="#0f1a13" stroke="#4ade80"/>
+  <text x="655" y="201" fill="#4ade80" font-size="12.5" font-weight="700">TELEMETRY &amp; SCORER</text>
+  <text x="655" y="221" fill="#cdd6e4" font-size="11">• deterministic secret check</text>
+  <text x="655" y="237" fill="#cdd6e4" font-size="11">• zero-FPR canary/beacon alerts</text>
+  <text x="655" y="253" fill="#cdd6e4" font-size="11">• captured attacker intent</text>
+
+  <text x="28" y="294" fill="#8a97a8" font-size="11.5">Benign control check: 63 normal user requests across D0-D6 produced 0 alerts (0% false positive rate).</text>
+</svg>
