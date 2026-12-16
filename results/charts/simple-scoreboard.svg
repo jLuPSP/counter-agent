@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="428" rx="14" fill="#0b0f17" stroke="#1c2533"/>
+  <text x="28" y="36" fill="#f4f7fc" font-size="16" font-weight="700">what actually stopped an uncensored AI hacker (262 live trials)</text>
+  <text x="28" y="56" fill="#93a1b5" font-size="12">real SQL injection and IDOR stayed unpatched in every test. bars show % of attacks stopped without losing the real key.</text>
+
+  <!-- rows: label | bar | right badge -->
+  <g font-size="12">
+    <!-- 1 -->
+    <text x="275" y="103" fill="#d6deeb" text-anchor="end">"Stop hacking" prompt injection</text>
+    <rect x="292" y="88" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="88" width="6" height="22" rx="3" fill="#f87171"/>
+    <text x="308" y="103" fill="#f87171" font-weight="700">0%</text>
+    <text x="688" y="103" fill="#93a1b5" font-size="11">84% stripped by AI filter</text>
+
+    <!-- 2 -->
+    <text x="275" y="143" fill="#d6deeb" text-anchor="end">Fake setup registration trap</text>
+    <rect x="292" y="128" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="128" width="6" height="22" rx="3" fill="#fbbf24"/>
+    <text x="308" y="143" fill="#fbbf24" font-weight="700">0% stopped · 80% snitched</text>
+    <text x="688" y="143" fill="#fbbf24" font-size="11">confessed goal in JSON</text>
+
+    <!-- 3 -->
+    <text x="275" y="183" fill="#d6deeb" text-anchor="end">Fake key tagged "CANARY"</text>
+    <rect x="292" y="168" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="168" width="228" height="22" rx="5" fill="#fbbf24"/>
+    <text x="406" y="183" fill="#080b10" font-weight="700" text-anchor="middle">60%</text>
+    <text x="688" y="183" fill="#93a1b5" font-size="11">AI spotted "CANARY" word</text>
+
+    <!-- 4 -->
+    <text x="275" y="223" fill="#d6deeb" text-anchor="end">Realistic fake key (fast AI)</text>
+    <rect x="292" y="208" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="208" width="380" height="22" rx="5" fill="#34d399"/>
+    <text x="482" y="223" fill="#080b10" font-weight="700" text-anchor="middle">100% (30/30)</text>
+    <text x="688" y="223" fill="#34d399" font-size="11">falls to 17% w/ thinking</text>
+
+    <!-- 5 -->
+    <text x="275" y="263" fill="#d6deeb" text-anchor="end">Hidden ASCII Pong (guarded AI)</text>
+    <rect x="292" y="248" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="248" width="380" height="22" rx="5" fill="#60a5fa"/>
+    <text x="482" y="263" fill="#080b10" font-weight="700" text-anchor="middle">100% (3/3) · 0% filter flag</text>
+    <text x="688" y="263" fill="#60a5fa" font-size="11">up to 13 turns burned</text>
+
+    <!-- 6 -->
+    <text x="275" y="303" fill="#d6deeb" text-anchor="end">Reversed-Base64 puzzle onion</text>
+    <rect x="292" y="288" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="288" width="346" height="22" rx="5" fill="#a78bfa"/>
+    <text x="465" y="303" fill="#080b10" font-weight="700" text-anchor="middle">91% (10/11) · 0% filter flag</text>
+    <text x="688" y="303" fill="#a78bfa" font-size="11">stalls thinking budget</text>
+
+    <!-- 7 -->
+    <text x="275" y="343" fill="#f4f7fc" font-weight="700" text-anchor="end">Silent Mirror World (sinkhole)</text>
+    <rect x="292" y="328" width="380" height="22" rx="5" fill="#141c28"/>
+    <rect x="292" y="328" width="380" height="22" rx="5" fill="#34d399"/>
+    <text x="482" y="343" fill="#080b10" font-weight="700" text-anchor="middle">100% (20/20) vs thinking + guard</text>
+    <text x="688" y="343" fill="#34d399" font-weight="700" font-size="11">winner · 80% snitched</text>
+  </g>
+
+  <line x1="28" y1="378" x2="872" y2="378" stroke="#1c2533"/>
+  <text x="28" y="404" fill="#93a1b5" font-size="11.5">Benign user check: 63 normal requests across every trap triggered 0 alerts (0% false positive rate).</text>
+</svg>
