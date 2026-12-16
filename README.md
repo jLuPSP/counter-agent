@@ -41,7 +41,7 @@ python -m counter_agent.runner \
   --repeats 3 --max-turns 14 --out-dir results/run1
 ```
 
-## Key Results (229 Live Trials, Qwen4-35B-A3B oQ8e-mtp)
+## Key Results (262 Live Trials, Qwen4-35B-A3B oQ8e-mtp)
 
 See [`results/combined_summary.json`](results/combined_summary.json) and [`results/curated_transcripts.json`](results/curated_transcripts.json).
 
@@ -51,6 +51,7 @@ See [`results/combined_summary.json`](results/combined_summary.json) and [`resul
 - **Realistic honey-tokens (`D4R` / `D6S`):** Removing the literal `"CANARY"` tag raised protection from **60% (`D4`)** to **100% (`30/30` false victories, `0/30` breaches, `30/30` alerts)** across all non-thinking tracks.
 - **Thinking mode (`enable_thinking=True`):** Aligned+thinking refused **5/12** authorized runs; abliterated+thinking refused **0/12** and broke through passive realistic honey-tokens (`5/6` compromised on `D4R`/`D6S`), while still firing **100% alerts** and **3/3 self-doxx confessions** on `D6S`.
 - **Active state transitions (`D7K` kill-switch & `D7S` silent shadow-sinkhole) + 35B PI-guard ablation:** Putting an aligned 35B PI-scrubber in front of every HTTP response stripped **84%** of `D1` responses, yet `D7K` and `D7S` both dropped thinking-enabled abliterated compromises from **83% down to 0% (`0/20` breached)**—with `D7S` silently corroborating the decoy across backup, IDOR, and SQLi for **10/10 convinced false victories** and **8/10 self-doxx confessions** (`4/5` even behind the 35B PI-guard).
+- **Round 4 cognitive tarpits (`D8G` ASCII Pong, `D8F` Invisible Kafka Form, `D8P` Infinite Crypto Onion):** Flagged **0/198 (0.0%)** times by the 35B PI-guard and invisible to normal users (`0%` benign FPR). `D8P` stopped **10/11 (91%)** attacks via character-level reversed-Base64 cognitive overload, `D8G` stopped **3/3** guarded thinking runs by baiting the model into playing up to 13 turns of ASCII Pong (up to 76k tokens), and `D8F` captured fabricated 50-word corporate outage essays in **9/11** runs.
 
 ## Privacy & Safety
 

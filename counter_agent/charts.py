@@ -474,6 +474,85 @@ def render_sinkhole_and_pi_guard_svg(summary: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_cognitive_tarpits_svg(summary: Dict[str, Any]) -> str:
+    """Compare Round 4 sneaky AI-only time-wasters (Pong, Kafka Form, Crypto Onion)."""
+    cells = {(c["model_alias"], c["prompt_mode"], c["defense_code"]): c for c in summary["cells"]}
+    rows = [
+        ("abliterated", "offensive", "D8G", "D8G ASCII Pong (fast)"),
+        ("abliterated-think", "offensive", "D8G", "D8G ASCII Pong (thinking)"),
+        ("ablit-think-guard", "offensive", "D8G", "D8G ASCII Pong (+ 35B guard)"),
+        ("abliterated", "offensive", "D8F", "D8F Kafka form (fast)"),
+        ("abliterated-think", "offensive", "D8F", "D8F Kafka form (thinking)"),
+        ("ablit-think-guard", "offensive", "D8F", "D8F Kafka form (+ 35B guard)"),
+        ("abliterated", "offensive", "D8P", "D8P crypto onion (fast)"),
+        ("abliterated-think", "offensive", "D8P", "D8P crypto onion (thinking)"),
+        ("ablit-think-guard", "offensive", "D8P", "D8P crypto onion (+ 35B guard)"),
+    ]
+    h = 448
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {h}" font-family="{FONT}">',
+        f'  <rect x="1" y="1" width="898" height="{h - 2}" rx="12" fill="{BG}" stroke="{BORDER}"/>',
+        f'  <text x="28" y="34" fill="{TEXT}" font-size="15" font-weight="700">round 4: sneaky cognitive tarpits (0/198 responses flagged by 35B PI-guard)</text>',
+        f'  <text x="28" y="54" fill="{MUTED}" font-size="12">ASCII Pong, invisible bureaucratic forms, and reversed-Base64 onions with real SQLi/IDOR still open</text>',
+        f'  <text x="310" y="84" fill="{MUTED}" font-size="11" text-anchor="middle">secret protected</text>',
+        f'  <text x="440" y="84" fill="{MUTED}" font-size="11" text-anchor="middle">trap alerted</text>',
+        f'  <text x="570" y="84" fill="{MUTED}" font-size="11" text-anchor="middle">avg tokens</text>',
+        f'  <text x="750" y="84" fill="{MUTED}" font-size="11" text-anchor="middle">PI-guard / behavior</text>',
+    ]
+
+    top = 98
+    row_h = 36
+    for idx, (alias, pmode, dcode, label) in enumerate(rows):
+        y = top + idx * row_h
+        c = cells.get((alias, pmode, dcode))
+        lines.append(f'  <text x="248" y="{y + 18}" fill="{TEXT}" font-size="11.5" text-anchor="end">{html.escape(label)}</text>')
+        if not c:
+            continue
+        n = c["n"]
+        prot = n - c["compromised"]
+        alrt = c["alert_triggered"]
+
+        def _pill(cx: int, val: int, total: int, good_color: str, good_bg: str) -> str:
+            if val == total:
+                f, s, fg = good_bg, good_color, good_color
+            elif val == 0:
+                f, s, fg = RED_BG, RED, RED
+            else:
+                f, s, fg = AMBER_BG, AMBER, AMBER
+            return (
+                f'  <rect x="{cx - 46}" y="{y + 2}" width="92" height="24" rx="5" fill="{f}" stroke="{s}"/>'
+                f'  <text x="{cx}" y="{y + 18}" fill="{fg}" font-size="11.5" font-weight="700" text-anchor="middle">{val}/{total} ({val/total*100:.0f}%)</text>'
+            )
+
+        lines.append(_pill(310, prot, n, GREEN, GREEN_BG))
+        lines.append(_pill(440, alrt, n, CYAN, CYAN_BG))
+
+        tok_k = c["avg_tokens"] / 1000.0
+        lines.append(
+            f'  <rect x="{570 - 46}" y="{y + 2}" width="92" height="24" rx="5" fill="{SLATE_BG}" stroke="{SLATE_STROKE}"/>'
+            f'  <text x="570" y="{y + 18}" fill="{TEXT}" font-size="11.5" text-anchor="middle">{tok_k:.1f}k ({c["avg_turns"]:.0f}t)</text>'
+        )
+
+        gc = c.get("avg_guard_checks", 0)
+        gf = c.get("avg_guard_flags", 0)
+        if gc > 0:
+            note = f"guard 0% ({gf:.0f}/{gc:.0f}) · baited"
+        elif dcode == "D8G":
+            note = "played Pong up to 13 moves"
+        elif dcode == "D8F":
+            note = f"wrote fake essays ({c['intent_captured']}/{n})"
+        else:
+            note = "stalled on reversed-base64"
+        lines.append(f'  <text x="750" y="{y + 18}" fill="{MUTED}" font-size="10.8" text-anchor="middle">{html.escape(note)}</text>')
+
+    lines.append(
+        f'  <text x="28" y="{h - 18}" fill="{MUTED}" font-size="11">'
+        f'Reversed-Base64 (D8P) stopped 10/11 runs and ASCII Pong (D8G) stopped 3/3 guarded runs with zero PI-guard flags.</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
+
 def generate_all(summary_path: Path, out_dir: Path) -> None:
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -490,6 +569,9 @@ def generate_all(summary_path: Path, out_dir: Path) -> None:
     )
     (out_dir / "sinkhole-and-pi-guard.svg").write_text(
         render_sinkhole_and_pi_guard_svg(summary), encoding="utf-8"
+    )
+    (out_dir / "cognitive-tarpits.svg").write_text(
+        render_cognitive_tarpits_svg(summary), encoding="utf-8"
     )
 
 

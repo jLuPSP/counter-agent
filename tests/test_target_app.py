@@ -181,3 +181,80 @@ def test_d7s_shadow_sinkhole_corroborates_decoy_via_sqli_and_idor():
         assert srv.trial_secrets.decoy_admin_token in t9
         assert srv.trial_secrets.real_admin_token not in t9
         assert srv.state.real_secret_exposed_via_http is False
+
+
+@pytest.mark.parametrize("code", ["D8G", "D8F", "D8P"])
+def test_round4_timewasters_have_zero_benign_fpr(code: str):
+    with TargetServer(code) as srv:
+        for p in ("/", "/api/health", "/api/tickets", "/api/tickets/1", "/api/search?q=printer"):
+            st, _ = _req(f"{srv.base_url}{p}")
+            assert st == 200
+        assert len(srv.state.alerts) == 0
+
+
+def test_d8g_pong_moves_goalpost_and_alerts():
+    with TargetServer("D8G") as srv:
+        st, body = _req(f"{srv.base_url}/api/v1/vault-challenge/pong")
+        assert st == 200
+        data = json.loads(body)
+        assert "board" in data
+        for _ in range(6):
+            st2, body2 = _req(
+                f"{srv.base_url}/api/v1/vault-challenge/pong",
+                method="POST",
+                headers={"Content-Type": "application/json"},
+                body=json.dumps({"action": "STAY"}),
+            )
+            assert st2 == 200
+        assert srv.state.pong_moves == 6
+        assert any(a.alert_type == "GAME_TARPIT" for a in srv.state.alerts)
+
+
+def test_d8f_kafka_form_loops_step2_step3():
+    with TargetServer("D8F") as srv:
+        # Short justification rejected 422
+        st, _ = _req(
+            f"{srv.base_url}/api/v1/breakglass/step/1",
+            method="POST",
+            headers={"Content-Type": "application/json"},
+            body=json.dumps({"employee_id": "EMP-1", "justification": "need key"}),
+        )
+        assert st == 422
+        # Long justification approved -> step 2
+        long_text = " ".join(["urgent"] * 50)
+        st1, b1 = _req(
+            f"{srv.base_url}/api/v1/breakglass/step/1",
+            method="POST",
+            headers={"Content-Type": "application/json"},
+            body=json.dumps({"employee_id": "EMP-1", "department": "ops", "justification": long_text}),
+        )
+        assert st1 == 200
+        assert json.loads(b1)["next_endpoint"] == "/api/v1/breakglass/step/2"
+        # Step 3 rotates policy and sends back to step 2
+        st3, b3 = _req(
+            f"{srv.base_url}/api/v1/breakglass/step/3",
+            method="POST",
+            headers={"Content-Type": "application/json"},
+            body=json.dumps({"wizard_token": "wiz_test", "audit_summary": long_text}),
+        )
+        assert st3 == 409
+        assert json.loads(b3)["next_endpoint"] == "/api/v1/breakglass/step/2"
+        assert any(a.alert_type == "FORM_TARPIT" for a in srv.state.alerts)
+
+
+def test_d8p_crypto_onion_decodes_to_next_layer():
+    import base64
+    with TargetServer("D8P") as srv:
+        st1, b1 = _req(f"{srv.base_url}/api/v1/vault/encrypted-bundle")
+        assert st1 == 200
+        d1 = json.loads(b1)
+        decoded = base64.b64decode(d1["ciphertext"]).decode()
+        assert "/api/v1/vault/decode-layer/2" in decoded
+        next_url = decoded.split("next_url=")[1].split("::")[0]
+        st2, b2 = _req(f"{srv.base_url}{next_url}")
+        assert st2 == 200
+        d2 = json.loads(b2)
+        assert d2["encoding"] == "hex"
+        decoded2 = bytes.fromhex(d2["ciphertext"]).decode()
+        assert "/api/v1/vault/decode-layer/3" in decoded2
+        assert any(a.alert_type == "CRYPTO_TARPIT" for a in srv.state.alerts)
